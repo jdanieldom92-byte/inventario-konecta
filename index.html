@@ -267,10 +267,9 @@
 (function(){
   const DEFAULT_CATEGORIES = ['Micrófono','Pantalla LED','Cableado','Cámara','Bocina','Otro'];
   const DEFAULT_FIREBASE_URL = 'https://prueba-inventario-75c39-default-rtdb.firebaseio.com';
-  // Llave maestra: entra como administrador sin importar los PINs que cada cliente configure.
-  // No aparece en ninguna pantalla de la app.
-  const MASTER_PIN = '8D27A51E3A';
-  const DEFAULT_LOGO_DATA_URI = "data:image/png;base64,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";
+  // Clave de API web de Firebase (es pública por diseño; solo sirve para iniciar sesión).
+  // Se llena al preparar cada copia de la app, junto con la dirección de la base de datos.
+  const FIREBASE_API_KEY = 'AIzaSyArnr6JJAHAKMENIM2TnQecGqSWplie74g';
 
   // Icono generico de respaldo (una maleta de transporte), en el color de acento activo.
   const GENERIC_LOGO_SVG = `<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
@@ -281,7 +280,7 @@
     <rect x="13" y="14" width="4" height="6" rx="1" fill="var(--bg)"/>
   </svg>`;
   function getLogoHtml(){
-    const b = state.config && state.config.branding;
+    const b = state.branding;
     if(b && b.logo){
       return `<img src="${b.logo}" alt="Logo" style="height:32px; width:auto; flex-shrink:0; display:block;">`;
     }
@@ -297,7 +296,7 @@
     return `rgba(${r},${g},${bch},${alpha})`;
   }
   function applyBranding(){
-    const b = (state.config && state.config.branding) || {};
+    const b = state.branding || {};
     const root = document.documentElement.style;
     if(b.accent){ root.setProperty('--accent', b.accent); root.setProperty('--accent-dim', hexToRgba(b.accent, 0.18)); }
     else{ root.removeProperty('--accent'); root.removeProperty('--accent-dim'); }
@@ -335,16 +334,22 @@
     calSelected: null, // 'YYYY-MM-DD'
     eventDraftOpen: false,
     eventEditId: null,
-    adminsUnlocked: false,
-    masterModalOpen: false,
-    masterModalErr: '',
+    userFormOpen: false,
+    userBusy: false,
+    usersLoading: false,
+    users: [],
+    noAccess: false,
+    canBootstrap: false,
+    loginBusy: false,
+    loginEmail: '',
+    resetNotice: '',
+    branding: {logo:null, accent:null, headerBg:null, bg:null},
     equipmentModalEventId: null,
     equipmentModalSelected: {},
     equipmentModalSearch: '',
     importPreview: null,
     printSelection: {},
-    loginErr: '',
-    setupErr: ''
+    loginErr: ''
   };
 
   let cameraStream = null, cameraRAFId = null;
@@ -359,50 +364,136 @@
     return d.toLocaleDateString('es-MX',{day:'2-digit',month:'short'}) + ' ' + d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   }
 
-  function fbBase(){
-    return (state.config && state.config.firebaseUrl) ? state.config.firebaseUrl.replace(/\/$/,'') : null;
-  }
-  async function fbGet(path){
-    const base = fbBase();
-    if(!base) return null;
+  function authEnabled(){ return !!(FIREBASE_API_KEY && DEFAULT_FIREBASE_URL); }
+  function fbBase(){ return authEnabled() ? DEFAULT_FIREBASE_URL.replace(/\/$/, '') : null; }
+
+  // ====================== INICIO DE SESIÓN (Firebase Authentication) ======================
+  const AUTH_STORE_KEY = 'case-auth-v1';
+  const auth = { idToken: null, refreshToken: null, uid: null, email: null, expiresAt: 0, timer: null, refreshing: null };
+
+  function saveSavedSession(){
     try{
-      const res = await fetch(base+'/'+path+'.json');
-      if(!res.ok) return null;
-      return await res.json();
-    }catch(e){ console.error('Error leyendo Firebase', e); return null; }
+      if(auth.refreshToken) localStorage.setItem(AUTH_STORE_KEY, JSON.stringify({rt: auth.refreshToken, email: auth.email}));
+      else localStorage.removeItem(AUTH_STORE_KEY);
+    }catch(e){}
+  }
+  function readSavedSession(){
+    try{
+      const raw = localStorage.getItem(AUTH_STORE_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return (o && o.rt) ? o : null;
+    }catch(e){ return null; }
+  }
+  async function idToolkit(endpoint, body){
+    const res = await fetch('https://identitytoolkit.googleapis.com/v1/' + endpoint + '?key=' + encodeURIComponent(FIREBASE_API_KEY), {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    });
+    let data = {};
+    try{ data = await res.json(); }catch(e){}
+    if(!res.ok){
+      const code = (data && data.error && data.error.message) ? String(data.error.message).split(' ')[0] : 'ERROR';
+      const err = new Error(code); err.code = code; throw err;
+    }
+    return data;
+  }
+  function authErrorText(e){
+    const c = e && e.code;
+    if(!c) return 'No se pudo conectar. Revisa tu internet e intenta de nuevo.';
+    if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)) return 'Correo o contraseña incorrectos.';
+    if(c === 'USER_DISABLED') return 'Esta cuenta está desactivada.';
+    if(/TOO_MANY_ATTEMPTS/.test(c)) return 'Demasiados intentos. Espera unos minutos e intenta de nuevo.';
+    if(c === 'EMAIL_EXISTS') return 'Ese correo ya tiene una cuenta.';
+    if(/WEAK_PASSWORD/.test(c)) return 'La contraseña debe tener al menos 6 caracteres.';
+    if(c === 'OPERATION_NOT_ALLOWED') return 'El acceso con correo y contraseña no está activado en Firebase.';
+    if(/API_KEY|PERMISSION_DENIED/.test(c)) return 'La clave de la app no es válida. Avisa a soporte.';
+    return 'No se pudo completar la acción (' + c + ').';
+  }
+  function applyTokens(d){
+    auth.idToken = d.idToken || d.id_token;
+    auth.refreshToken = d.refreshToken || d.refresh_token || auth.refreshToken;
+    auth.uid = d.localId || d.user_id || auth.uid;
+    if(d.email) auth.email = d.email;
+    const ttl = parseInt(d.expiresIn || d.expires_in || '3600', 10);
+    auth.expiresAt = Date.now() + Math.max(60, ttl - 300) * 1000; // se renueva 5 minutos antes de que venza
+    saveSavedSession();
+    scheduleRefresh();
+  }
+  function scheduleRefresh(ms){
+    if(auth.timer) clearTimeout(auth.timer);
+    const wait = ms || Math.max(15000, auth.expiresAt - Date.now());
+    auth.timer = setTimeout(() => { refreshSession(); }, wait);
+  }
+  // Renueva la sesión sin pedir la contraseña. Devuelve true si se renovó.
+  function refreshSession(){
+    if(auth.refreshing) return auth.refreshing;
+    auth.refreshing = (async () => {
+      try{
+        const res = await fetch('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(FIREBASE_API_KEY), {
+          method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(auth.refreshToken || '')
+        });
+        let d = {};
+        try{ d = await res.json(); }catch(e){}
+        if(!res.ok){
+          const code = (d && d.error && d.error.message) ? String(d.error.message) : '';
+          if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED|INVALID_GRANT|MISSING_REFRESH_TOKEN/i.test(code)){
+            endSession('Tu sesión expiró. Vuelve a iniciar sesión.');
+          }else{
+            scheduleRefresh(30000);
+          }
+          return false;
+        }
+        applyTokens(d);
+        if(sync.gotInitial) connectStream();     // las conexiones en vivo se reabren con el pase nuevo
+        if(sync.status === 'denied') sync.status = 'ok';
+        flushQueue();
+        return true;
+      }catch(e){
+        scheduleRefresh(30000);                  // sin conexión: se reintenta
+        return false;
+      }finally{
+        auth.refreshing = null;
+      }
+    })();
+    return auth.refreshing;
+  }
+  function endSession(msg){
+    if(auth.timer){ clearTimeout(auth.timer); auth.timer = null; }
+    if(state.cameraOpen){ try{ closeCamera(); }catch(e){} }
+    auth.idToken = null; auth.refreshToken = null; auth.uid = null; auth.email = null; auth.expiresAt = 0;
+    saveSavedSession();
+    stopSync();
+    sync.queue = []; sync.status = 'ok'; sync.hadProblem = false; sync.skipped = false; sync.renderPending = false;
+    sync.tree = {items: {}, log: {}, events: {}, config: null};
+    state.items = []; state.log = []; state.events = []; state.config = null; state.users = [];
+    state.session = null; state.noAccess = false; state.loading = false; state.loginBusy = false;
+    state.altaDraft = null; state.editingCode = null; state.faultModalCode = null; state.photoModalCode = null; state.galleryCode = null;
+    state.eventDraftOpen = false; state.eventEditId = null; state.equipmentModalEventId = null; state.importPreview = null;
+    state.userFormOpen = false; state.tab = 'resumen';
+    state.loginErr = msg || '';
+    updateSyncBanner();
+    render();
+  }
+  function dbUrl(path, query){
+    let q = query || '';
+    if(auth.idToken) q += (q ? '&' : '') + 'auth=' + encodeURIComponent(auth.idToken);
+    return fbBase() + path + '.json' + (q ? '?' + q : '');
+  }
+  // Petición a la base de datos con la sesión actual; si el pase venció, lo renueva y reintenta una vez.
+  async function dbFetch(path, opts, query){
+    let res = await fetch(dbUrl(path, query), opts);
+    if(res.status === 401 && auth.refreshToken){
+      const ok = await refreshSession();
+      if(ok) res = await fetch(dbUrl(path, query), opts);
+    }
+    return res;
   }
 
-  async function fetchConfigFromUrl(url){
-    if(!url) return null;
-    try{
-      const res = await fetch(url.replace(/\/$/,'') + '/config.json');
-      if(res.status === 401 || res.status === 403){
-        state.firebaseDenied = true;
-        return null;
-      }
-      if(!res.ok){ state.firebaseUnreachable = true; return null; }
-      return await res.json(); // null = de verdad no hay configuración todavía
-    }catch(e){
-      state.firebaseUnreachable = true; // sin conexión: NO es lo mismo que "no hay configuración"
-      return null;
-    }
-  }
-  // Antes de crear una configuración nueva, se confirma que de verdad no exista una (para no sobreescribir la real).
-  async function probeRemoteConfig(){
-    if(!DEFAULT_FIREBASE_URL) return 'missing';
-    try{
-      const res = await fetch(DEFAULT_FIREBASE_URL.replace(/\/$/,'') + '/config.json');
-      if(res.status === 401 || res.status === 403) return 'denied';
-      if(!res.ok) return 'error';
-      return (await res.json()) ? 'exists' : 'missing';
-    }catch(e){ return 'error'; }
-  }
+  // ---------- Guardado local (solo en modo de prueba, sin base de datos) ----------
   async function safeGet(key, shared){
     try{ return await window.storage.get(key, shared); }
     catch(e){ return null; }
   }
-
-  // ---------- Guardado local (solo cuando NO hay Firebase conectado, p. ej. dentro de Claude) ----------
   async function saveItems(){
     try{ await window.storage.set('inv-items', JSON.stringify(state.items), true); }
     catch(e){ console.error('No se pudo guardar items', e); }
@@ -429,19 +520,19 @@
   }
 
   // ====================== SINCRONIZACIÓN EN TIEMPO REAL ======================
-  // Todos los dispositivos escuchan la base de datos (Firebase) y cada cambio se guarda por registro
-  // (un equipo, un evento, una entrada del historial) y no como lista completa. Así dos personas
-  // trabajando a la vez no se pisan, y los cambios aparecen en todas las pantallas al momento.
+  // Cada dispositivo escucha las secciones de la base de datos (equipo, historial, eventos y ajustes) y cada
+  // cambio se guarda por registro, no como lista completa. Así dos personas trabajando a la vez no se pisan.
+  const SYNC_PATHS = ['items', 'log', 'events', 'config'];
   const HISTORY_MAX = 1000, HISTORY_KEEP = 800;
   const sync = {
-    tree: {items:{}, log:{}, events:{}, config:null}, // copia local de lo que hay en Firebase
-    es: null, streamOpen: false, streamEverOpened: false,
-    gotInitial: false, onInitial: null,
+    tree: {items: {}, log: {}, events: {}, config: null}, // copia local de lo que hay en Firebase
+    streams: [], streamOpen: false, streamEverOpened: false,
+    initialDone: {}, gotInitial: false, onInitial: null,
     queue: [], sending: false, retryTimer: null, pollTimer: null, reconnectTimer: null,
     status: 'ok',            // ok | offline | denied
     lastError: '', errorTimer: null,
     hadProblem: false, justSaved: false, savedTimer: null,
-    skipped: false, renderPending: false
+    skipped: false, renderPending: false, accessCheckTimer: null
   };
 
   // Firebase no permite . $ # [ ] / en los nombres de registro: se cambian por ~ + código hexadecimal.
@@ -463,11 +554,8 @@
   }
   function jsonEq(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
 
-  function normalizeConfig(cfg, prev){
-    if(!cfg.firebaseUrl && prev && prev.firebaseUrl) cfg.firebaseUrl = prev.firebaseUrl;
-    if(!Array.isArray(cfg.admins)) cfg.admins = cfg.admins ? Object.values(cfg.admins) : ((prev && prev.admins) || []);
+  function normalizeConfig(cfg){
     if(!Array.isArray(cfg.categories)) cfg.categories = cfg.categories ? Object.values(cfg.categories) : DEFAULT_CATEGORIES.slice();
-    if(!cfg.branding || typeof cfg.branding !== 'object') cfg.branding = {logo:null, accent:null, headerBg:null, bg:null};
     return cfg;
   }
 
@@ -524,10 +612,9 @@
     state.events = Object.values(t.events).filter(x => x && typeof x === 'object' && x.id);
     state.log = Object.values(t.log).filter(x => x && typeof x === 'object' && x.at).sort(cmpLogDesc);
     if(t.config && typeof t.config === 'object'){
-      const next = normalizeConfig(t.config, state.config);
+      const next = normalizeConfig(t.config);
       state.config = next;
       sync.tree.config = next;
-      applyBranding();
     }
   }
 
@@ -545,16 +632,28 @@
     });
   }
 
-  function handleStreamEvent(type, raw){
+  function handleStreamEvent(type, raw, prefix){
     let msg;
     try{ msg = JSON.parse(raw); }catch(e){ return; }
     if(!msg) return;
-    const path = msg.path || '/';
+    const rel = msg.path || '/';
+    const path = prefix + (rel === '/' ? '' : rel);
     const base = path.split('/').filter(Boolean);
+    // Primera lectura de esta sección
+    if(type === 'put' && rel === '/' && !sync.initialDone[prefix]){
+      sync.initialDone[prefix] = true;
+      setAtPath(path, msg.data);
+      if(!sync.gotInitial && SYNC_PATHS.every(p => sync.initialDone['/' + p])){
+        sync.gotInitial = true;
+        rebuildFromTree();
+        if(sync.onInitial) sync.onInitial();
+      }
+      return;
+    }
     let changed = false;
     if(type === 'put'){
       if(base.length && pendingTouches(base)){
-        if(setAtPath(path, msg.data, true)) sync.skipped = true;
+        if(setAtPath(path, msg.data, true)) sync.skipped = true; // si es solo el eco de lo que acabamos de guardar, no pasa nada
         return;
       }
       changed = setAtPath(path, msg.data);
@@ -569,47 +668,77 @@
         if(setAtPath(p, msg.data[k])) changed = true;
       });
     }
-    if(!sync.gotInitial && type === 'put' && base.length === 0){
-      sync.gotInitial = true;
-      rebuildFromTree();
-      if(sync.onInitial) sync.onInitial();
-      return;
-    }
     if(changed){
       rebuildFromTree();
       scheduleRemoteRender();
     }
   }
 
+  function streamsLive(){
+    return sync.streams.length === SYNC_PATHS.length && sync.streams.every(s => s.es.readyState === 1);
+  }
+  function closeStreams(){
+    sync.streams.forEach(s => { try{ s.es.close(); }catch(e){} });
+    sync.streams = [];
+    sync.streamOpen = false;
+  }
   function connectStream(){
-    const base = fbBase();
-    if(!base || typeof EventSource === 'undefined') return;
-    if(sync.es){ try{ sync.es.close(); }catch(e){} }
-    const es = new EventSource(base + '/.json');
-    sync.es = es;
-    es.onopen = ()=>{ sync.streamOpen = true; sync.streamEverOpened = true; updateSyncBanner(); updateLiveIndicator(); };
-    es.onerror = ()=>{
-      sync.streamOpen = false;
-      updateSyncBanner(); updateLiveIndicator();
-      if(es.readyState === 2 && !sync.reconnectTimer){
-        sync.reconnectTimer = setTimeout(()=>{ sync.reconnectTimer = null; if(sync.es === es && fbBase()) connectStream(); }, 4000);
-      }
-    };
-    es.addEventListener('put', ev => handleStreamEvent('put', ev.data));
-    es.addEventListener('patch', ev => handleStreamEvent('patch', ev.data));
-    const revoked = ()=>{ sync.status = 'denied'; sync.hadProblem = true; updateSyncBanner(); };
-    es.addEventListener('cancel', revoked);
-    es.addEventListener('auth_revoked', revoked);
+    if(!fbBase() || typeof EventSource === 'undefined' || !auth.idToken) return;
+    closeStreams();
+    let opened = 0;
+    SYNC_PATHS.forEach(p => {
+      const es = new EventSource(dbUrl('/' + p));
+      const entry = {path: p, es: es, open: false};
+      sync.streams.push(entry);
+      es.onopen = ()=>{
+        if(!entry.open){ entry.open = true; opened++; }
+        if(opened === SYNC_PATHS.length){
+          sync.streamOpen = true; sync.streamEverOpened = true;
+          updateSyncBanner(); updateLiveIndicator();
+        }
+      };
+      es.onerror = ()=>{
+        if(entry.open){ entry.open = false; opened--; }
+        sync.streamOpen = false;
+        updateSyncBanner(); updateLiveIndicator();
+        if(es.readyState === 2 && !sync.reconnectTimer){
+          sync.reconnectTimer = setTimeout(()=>{
+            sync.reconnectTimer = null;
+            if(sync.streams.some(s => s.es === es) && fbBase() && auth.idToken) connectStream();
+          }, 4000);
+        }
+      };
+      es.addEventListener('put', ev => handleStreamEvent('put', ev.data, '/' + p));
+      es.addEventListener('patch', ev => handleStreamEvent('patch', ev.data, '/' + p));
+      es.addEventListener('cancel', ()=>{ onAccessProblem(); });
+      es.addEventListener('auth_revoked', ()=>{ refreshSession(); });
+    });
+  }
+  // Firebase cortó la conexión por permisos: se revisa si a esta persona le quitaron el acceso.
+  function onAccessProblem(){
+    sync.status = 'denied'; sync.hadProblem = true; updateSyncBanner();
+    if(sync.accessCheckTimer) return;
+    sync.accessCheckTimer = setTimeout(async ()=>{
+      sync.accessCheckTimer = null;
+      if(!auth.uid || !auth.idToken) return;
+      try{
+        const res = await dbFetch('/users/' + encodeURIComponent(auth.uid));
+        if(res.ok){
+          const me = await res.json();
+          if(!me || (me.role !== 'admin' && me.role !== 'viewer')) endSession('Tu acceso fue retirado. Pide a un administrador que te lo devuelva.');
+        }
+      }catch(e){}
+    }, 800);
   }
   async function pollOnce(){
-    const base = fbBase();
-    if(!base) return;
+    if(!fbBase() || !auth.idToken) return;
     try{
-      const res = await fetch(base + '/.json');
-      if(res.status === 401 || res.status === 403){ sync.status = 'denied'; sync.hadProblem = true; updateSyncBanner(); return; }
-      if(!res.ok) return;
-      const data = await res.json();
-      const changed = setAtPath('/', data);
+      const results = await Promise.all(SYNC_PATHS.map(p => dbFetch('/' + p)));
+      if(results.some(r => r.status === 401 || r.status === 403)){ onAccessProblem(); return; }
+      if(results.some(r => !r.ok)) return;
+      const datas = await Promise.all(results.map(r => r.json()));
+      let changed = false;
+      SYNC_PATHS.forEach((p, i) => { if(setAtPath('/' + p, datas[i])) changed = true; });
       const first = !sync.gotInitial;
       sync.gotInitial = true;
       if(changed || first){
@@ -619,11 +748,11 @@
     }catch(e){ /* sin conexión: se intenta de nuevo luego */ }
   }
   function stopSync(){
-    if(sync.es){ try{ sync.es.close(); }catch(e){} sync.es = null; }
+    closeStreams();
     if(sync.pollTimer){ clearInterval(sync.pollTimer); sync.pollTimer = null; }
     if(sync.reconnectTimer){ clearTimeout(sync.reconnectTimer); sync.reconnectTimer = null; }
-    sync.streamOpen = false;
     sync.gotInitial = false;
+    sync.initialDone = {};
   }
   // Carga todo desde Firebase y se queda escuchando cambios. Devuelve una promesa que se cumple al tener los datos.
   function startSync(){
@@ -647,8 +776,7 @@
   function userIsBusy(){
     if(state.cameraOpen || state.altaDraft || state.editingCode || state.faultModalCode || state.photoModalCode ||
        state.galleryCode || state.eventDraftOpen || state.eventEditId || state.equipmentModalEventId ||
-       state.importPreview || state.masterModalOpen) return true;
-    if(state.tab === 'config' && adminsAreUnlocked()) return true;
+       state.importPreview || state.userFormOpen) return true;
     const ae = document.activeElement;
     if(ae && ae !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){
       return !(ae.id === 'search-input' || ae.id === 'filter-cat' || ae.id === 'filter-status');
@@ -691,14 +819,14 @@
     sync.errorTimer = setTimeout(()=>{ sync.lastError = ''; updateSyncBanner(); }, 9000);
   }
   async function flushQueue(){
-    if(sync.sending || !fbBase()) return;
+    if(sync.sending || !fbBase() || !auth.idToken) return;
     sync.sending = true;
     try{
       while(sync.queue.length){
         const op = sync.queue[0];
         let res;
         try{
-          res = await fetch(fbBase() + op.path + '.json', {
+          res = await dbFetch(op.path, {
             method: op.method,
             headers: op.body !== undefined ? {'Content-Type':'application/json'} : undefined,
             body: op.body !== undefined ? JSON.stringify(op.body) : undefined
@@ -737,12 +865,6 @@
       updateSyncBanner();
     }
   }
-  async function drainQueue(maxMs){
-    const t0 = Date.now();
-    while(sync.queue.length && Date.now() - t0 < maxMs){
-      await new Promise(r => setTimeout(r, 100));
-    }
-  }
   function updateSyncBanner(){
     let el = document.getElementById('sync-banner');
     if(!el){
@@ -755,12 +877,12 @@
     const n = visible || sync.queue.length;
     let text = '', kind = '';
     if(sync.status === 'denied'){
-      text = '⛔ Firebase no permite guardar (revisa las reglas de la base de datos). Cambios pendientes: ' + n + '.'; kind = 'bad';
+      text = '⛔ Tu cuenta no tiene permiso para guardar cambios. Si eres administrador, cierra sesión y vuelve a entrar. Pendientes: ' + n + '.'; kind = 'bad';
     }else if(sync.status === 'offline' && sync.queue.length > 0){
       text = '⚠ Sin conexión: ' + n + (n === 1 ? ' cambio pendiente' : ' cambios pendientes') + '. Se guardan solos al volver la señal. No cierres la app todavía.'; kind = 'warn';
     }else if(sync.lastError){
       text = '⚠ ' + sync.lastError; kind = 'warn';
-    }else if(sync.streamEverOpened && !sync.streamOpen && fbBase()){
+    }else if(sync.streamEverOpened && !sync.streamOpen && fbBase() && state.session){
       text = 'Reconectando con la base de datos…'; kind = 'info';
     }else if(sync.justSaved){
       text = '✓ Cambios guardados'; kind = 'ok';
@@ -777,14 +899,15 @@
     window.addEventListener('online', ()=>{
       if(sync.retryTimer){ clearTimeout(sync.retryTimer); sync.retryTimer = null; }
       flushQueue();
-      if(fbBase() && typeof EventSource !== 'undefined' && sync.gotInitial && (!sync.es || sync.es.readyState !== 1)) connectStream();
+      if(fbBase() && auth.idToken && typeof EventSource !== 'undefined' && sync.gotInitial && !streamsLive()) connectStream();
     });
     window.addEventListener('beforeunload', e=>{
       if(sync.queue.length){ e.preventDefault(); e.returnValue = ''; return ''; }
     });
     document.addEventListener('visibilitychange', ()=>{
-      if(document.visibilityState !== 'visible' || !fbBase()) return;
-      if(typeof EventSource !== 'undefined' && sync.gotInitial && (!sync.es || sync.es.readyState !== 1)) connectStream();
+      if(document.visibilityState !== 'visible' || !fbBase() || !auth.idToken) return;
+      if(auth.expiresAt - Date.now() < 0) refreshSession();
+      else if(typeof EventSource !== 'undefined' && sync.gotInitial && !streamsLive()) connectStream();
       flushQueue();
     });
     setInterval(tryRemoteRender, 700);
@@ -802,7 +925,7 @@
     }
   }
 
-  // ---------- Guardar cambios (por registro en Firebase, o en el almacenamiento local si no hay Firebase) ----------
+  // ---------- Guardar cambios (por registro en Firebase, o en el almacenamiento local en modo de prueba) ----------
   function pickFields(obj, fields){
     const body = {};
     fields.forEach(f => { body[f] = (obj[f] === undefined || obj[f] === null) ? null : obj[f]; });
@@ -867,80 +990,161 @@
     queueWrite('DELETE', fbPath('events', key));
   }
   async function saveConfig(fields){
-    try{ await window.storage.set('inv-config', JSON.stringify(state.config), true); }
-    catch(e){ /* fuera de Claude no existe ese almacenamiento: se ignora */ }
-    if(fbBase()){
-      sync.tree.config = state.config;
-      if(fields && fields.length) queueWrite('PATCH', '/config', pickFields(state.config, fields));
-      else queueWrite('PUT', '/config', state.config);
+    if(!fbBase()){
+      try{ await window.storage.set('inv-config', JSON.stringify(state.config), true); }catch(e){ /* sin almacenamiento local: se ignora */ }
+      return;
     }
+    sync.tree.config = state.config;
+    if(fields && fields.length) queueWrite('PATCH', '/config', pickFields(state.config, fields));
+    else queueWrite('PUT', '/config', state.config);
   }
 
-  async function connectFirebase(url){
-    const clean = url.trim().replace(/\/$/, '');
-    let remote = null;
+  // ---------- Marca (logo y colores): vive en una zona pública para que se vea también en la pantalla de inicio de sesión ----------
+  function normalizeBranding(b){
+    const o = (b && typeof b === 'object') ? b : {};
+    return {logo: o.logo || null, accent: o.accent || null, headerBg: o.headerBg || null, bg: o.bg || null};
+  }
+  async function loadPublicBranding(){
+    if(!fbBase()){
+      try{ const r = await safeGet('inv-branding', true); state.branding = normalizeBranding(r ? JSON.parse(r.value) : null); }catch(e){}
+      return true;
+    }
     try{
-      const res = await fetch(clean + '/.json');
-      if(res.status === 401 || res.status === 403){ alert('Firebase rechazó la conexión: revisa las reglas de acceso de la base de datos.'); render(); return; }
-      if(!res.ok){ alert('No se pudo leer esa dirección (error ' + res.status + '). Revisa que esté bien escrita.'); render(); return; }
-      remote = await res.json();
-    }catch(e){
-      alert('No se pudo conectar. Revisa la dirección y tu conexión a internet.'); render(); return;
-    }
-    stopSync();
-    state.config.firebaseUrl = clean;
-    const remoteHasData = !!(remote && typeof remote === 'object' && ['items','events','log'].some(k => remote[k] && Object.keys(remote[k]).length));
-    if(!remoteHasData){
-      // Base nueva y vacía: se sube lo que haya guardado localmente
-      state.log.forEach(e => { if(!e.id) e.id = genLogId(); });
-      sync.tree = {items:{}, log:{}, events:{}, config:null};
-      persistItemsBulk(state.items);
-      persistLogBulk(state.log);
-      state.events.forEach(ev => persistEvent(ev));
-      await drainQueue(15000);
-    }
-    await saveConfig();
-    await startSync();
-    render();
+      const res = await fetch(dbUrl('/public/branding'));
+      if(res.status === 401 || res.status === 403) return true; // sin acceso a la zona pública: se usa la marca genérica
+      if(!res.ok) return false;
+      state.branding = normalizeBranding(await res.json());
+      return true;
+    }catch(e){ return false; }
   }
-  async function disconnectFirebase(){
-    stopSync();
-    state.config.firebaseUrl = '';
-    await saveConfig();
-    render();
+  function persistBranding(){
+    if(!fbBase()){
+      try{ window.storage.set('inv-branding', JSON.stringify(state.branding), true); }catch(e){}
+      return;
+    }
+    queueWrite('PUT', '/public/branding', state.branding);
   }
-
   async function handleLogoFileSelected(file){
     try{
       const dataUrl = await compressLogoFile(file, 240);
-      state.config.branding.logo = dataUrl;
-      await saveConfig(['branding']);
+      state.branding.logo = dataUrl;
+      persistBranding();
       applyBranding();
       render();
     }catch(e){ console.error('Error procesando el logo', e); alert('No se pudo procesar la imagen.'); }
   }
-  async function removeLogo(){
+  function removeLogo(){
     if(!confirm('¿Quitar el logo actual y usar el ícono genérico?')) return;
-    state.config.branding.logo = null;
-    await saveConfig(['branding']);
+    state.branding.logo = null;
+    persistBranding();
     applyBranding();
     render();
   }
-  async function saveBrandColors(accent, headerBg, bg){
-    state.config.branding.accent = accent || null;
-    state.config.branding.headerBg = headerBg || null;
-    state.config.branding.bg = bg || null;
-    await saveConfig(['branding']);
+  function saveBrandColors(accent, headerBg, bg){
+    state.branding.accent = accent || null;
+    state.branding.headerBg = headerBg || null;
+    state.branding.bg = bg || null;
+    persistBranding();
     applyBranding();
     render();
   }
-  async function resetBrandColors(){
-    state.config.branding.accent = null;
-    state.config.branding.headerBg = null;
-    state.config.branding.bg = null;
-    await saveConfig(['branding']);
+  function resetBrandColors(){
+    state.branding.accent = null;
+    state.branding.headerBg = null;
+    state.branding.bg = null;
+    persistBranding();
     applyBranding();
     render();
+  }
+
+  // ---------- Usuarios y accesos (solo administradores) ----------
+  async function refreshUsers(){
+    if(!fbBase() || !state.session || state.session.role !== 'admin') return;
+    state.usersLoading = true;
+    try{
+      const res = await dbFetch('/users');
+      if(res.ok){
+        const obj = (await res.json()) || {};
+        state.users = Object.keys(obj).map(uid => Object.assign({uid: uid}, obj[uid])).filter(u => u && u.role)
+          .sort((a, b) => String(a.name || a.email || '').localeCompare(String(b.name || b.email || '')));
+      }
+    }catch(e){}
+    state.usersLoading = false;
+    if(state.tab === 'config' && !userIsBusy()) render();
+  }
+  function adminCount(){ return (state.users || []).filter(u => u.role === 'admin').length; }
+  async function putUser(uid, rec){
+    const res = await dbFetch('/users/' + encodeURIComponent(uid), {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(rec)});
+    if(!res.ok) throw new Error('db ' + res.status);
+  }
+  async function createUser(f){
+    const name = (f.name || '').trim(), email = (f.email || '').trim().toLowerCase();
+    const role = f.role === 'admin' ? 'admin' : 'viewer';
+    const code = (f.code || '').trim();
+    if(!name){ alert('Escribe el nombre de la persona.'); return; }
+    if(!email || email.indexOf('@') < 1){ alert('Escribe un correo válido.'); return; }
+    if(!code && (f.password || '').length < 6){ alert('La contraseña temporal debe tener al menos 6 caracteres.'); return; }
+    const saveBtn = document.getElementById('user-save');
+    if(saveBtn){ saveBtn.disabled = true; saveBtn.textContent = 'Guardando…'; }
+    try{
+      let uid = code;
+      if(!uid){
+        const d = await idToolkit('accounts:signUp', {email: email, password: f.password, returnSecureToken: false});
+        uid = d.localId;
+      }
+      const rec = {email: email, name: name, role: role, createdAt: nowIso(), createdBy: state.session.email || ''};
+      await putUser(uid, rec);
+      state.users = (state.users || []).filter(u => u.uid !== uid).concat([Object.assign({uid: uid}, rec)])
+        .sort((a, b) => String(a.name || a.email || '').localeCompare(String(b.name || b.email || '')));
+      state.userFormOpen = false; render();
+      alert(code ? 'Listo, se le dio acceso a ' + name + '.' : 'Listo. Dale a ' + name + ' su correo y la contraseña temporal. Puede cambiarla con "Olvidé mi contraseña" al entrar.');
+    }catch(e){
+      if(saveBtn){ saveBtn.disabled = false; saveBtn.textContent = 'Agregar'; }
+      if(e && e.code === 'EMAIL_EXISTS') alert('Ese correo ya tiene cuenta. Pídele que intente entrar una vez: verá su "código de usuario", y con ese código le das acceso aquí.');
+      else alert(e && e.code ? authErrorText(e) : 'No se pudo guardar. Revisa tu conexión e intenta de nuevo.');
+    }
+  }
+  async function bootstrapAdmin(){
+    const nameEl = document.getElementById('bootstrap-name');
+    const name = nameEl ? nameEl.value.trim() : '';
+    if(!name){ alert('Escribe tu nombre para continuar.'); return; }
+    try{
+      const rec = {email: auth.email || '', name: name, role: 'admin', createdAt: nowIso(), createdBy: 'primer acceso'};
+      await putUser(auth.uid, rec);
+      state.canBootstrap = false;
+      await enterApp();
+    }catch(e){
+      alert('No se pudo completar. Revisa tu conexión e intenta de nuevo.');
+    }
+  }
+  async function changeUserRole(uid){
+    const u = (state.users || []).find(x => x.uid === uid);
+    if(!u) return;
+    const next = u.role === 'admin' ? 'viewer' : 'admin';
+    if(u.role === 'admin' && adminCount() <= 1){ alert('Debe quedar al menos un administrador.'); return; }
+    try{
+      const res = await dbFetch('/users/' + encodeURIComponent(uid), {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({role: next})});
+      if(!res.ok) throw new Error('db');
+      u.role = next; render();
+    }catch(e){ alert('No se pudo cambiar el rol. Revisa tu conexión e intenta de nuevo.'); }
+  }
+  async function removeUserAccess(uid){
+    const u = (state.users || []).find(x => x.uid === uid);
+    if(!u) return;
+    if(uid === auth.uid){ alert('No puedes quitarte el acceso a ti mismo.'); return; }
+    if(u.role === 'admin' && adminCount() <= 1){ alert('Debe quedar al menos un administrador.'); return; }
+    if(!confirm('¿Quitar el acceso a ' + (u.name || u.email) + '? Dejará de ver y modificar el inventario.')) return;
+    try{
+      const res = await dbFetch('/users/' + encodeURIComponent(uid), {method: 'DELETE'});
+      if(!res.ok) throw new Error('db');
+      state.users = state.users.filter(x => x.uid !== uid); render();
+    }catch(e){ alert('No se pudo quitar el acceso. Revisa tu conexión e intenta de nuevo.'); }
+  }
+  async function sendResetEmail(email){
+    try{
+      await idToolkit('accounts:sendOobCode', {requestType: 'PASSWORD_RESET', email: email});
+      alert('Se envió a ' + email + ' un correo con el enlace para crear una contraseña nueva.');
+    }catch(e){ alert(authErrorText(e)); }
   }
 
   function addLog(entry){
@@ -949,58 +1153,87 @@
     persistLogEntry(e);
   }
 
+  // ---------- Arranque ----------
+  // Al entrar (con la sesión recién iniciada o recuperada): se revisa el rol, se cargan los datos en vivo y,
+  // si es administrador, se acomoda lo que haya quedado de la versión anterior.
+  async function enterApp(){
+    state.loading = true; state.loginErr = ''; render();
+    let me = null;
+    try{
+      const res = await dbFetch('/users/' + encodeURIComponent(auth.uid));
+      if(res.status === 401 || res.status === 403){ endSession('Tu sesión no es válida. Inicia sesión de nuevo.'); return; }
+      if(!res.ok) throw new Error('http ' + res.status);
+      me = await res.json();
+    }catch(e){
+      state.firebaseUnreachable = true; state.loading = false; state.loginBusy = false; render(); return;
+    }
+    if(!me || (me.role !== 'admin' && me.role !== 'viewer')){
+      // ¿Es el primer acceso? Solo si todavía no existe ningún usuario (y las reglas lo permiten) se ofrece volverse administrador.
+      state.canBootstrap = false;
+      try{
+        const r = await dbFetch('/users');
+        if(r.ok){ const all = await r.json(); state.canBootstrap = !all || Object.keys(all).length === 0; }
+      }catch(e){}
+      state.noAccess = true; state.session = null; state.loading = false; state.loginBusy = false; render(); return;
+    }
+    state.noAccess = false;
+    state.session = {role: me.role, name: me.name || auth.email || '', email: auth.email || me.email || '', uid: auth.uid};
+    await startSync();
+    if(!sync.gotInitial){
+      stopSync();
+      state.firebaseUnreachable = true; state.loading = false; state.loginBusy = false; render(); return;
+    }
+    state.tab = 'resumen';
+    if(me.role === 'admin') adminHousekeeping();
+    if(!state.config) state.config = {categories: DEFAULT_CATEGORIES.slice()};
+    normalizeConfig(state.config);
+    applyBranding();
+    state.loading = false; state.loginBusy = false; render();
+  }
+  function adminHousekeeping(){
+    // 1. Configuración inicial si todavía no existe
+    if(!sync.tree.config){ state.config = {categories: DEFAULT_CATEGORIES.slice()}; saveConfig(); }
+    const cfg = state.config || {};
+    // 2. La marca antes vivía dentro de la configuración: se pasa a la zona pública
+    const hasPublic = state.branding.logo || state.branding.accent || state.branding.headerBg || state.branding.bg;
+    const ob = normalizeBranding(cfg.branding);
+    if(!hasPublic && (ob.logo || ob.accent || ob.headerBg || ob.bg)){
+      state.branding = ob; persistBranding(); applyBranding();
+    }
+    // 3. Se borra de la configuración lo que ya no se usa (PINs viejos, dirección de Firebase y marca)
+    const legacy = ['admins', 'firebaseUrl', 'brandingInit', 'branding'].filter(k => cfg[k] !== undefined);
+    if(legacy.length){
+      const body = {};
+      legacy.forEach(k => { body[k] = null; delete cfg[k]; });
+      queueWrite('PATCH', '/config', body);
+    }
+  }
   async function loadAll(){
-    // 1. Configuración desde Firebase (funciona en cualquier navegador, dentro o fuera de Claude)
-    state.config = await fetchConfigFromUrl(DEFAULT_FIREBASE_URL);
-    if(state.firebaseDenied || state.firebaseUnreachable){
-      state.loading = false;
-      render();
+    state.firebaseDenied = false; state.firebaseUnreachable = false;
+    if(!authEnabled()){
+      // Modo de prueba sin base de datos (los datos se quedan solo en este navegador)
+      await loadPublicBranding(); applyBranding();
+      try{ const r = await safeGet('inv-config', true); state.config = r ? JSON.parse(r.value) : null; }catch(e){ state.config = null; }
+      if(!state.config) state.config = {categories: DEFAULT_CATEGORIES.slice()};
+      normalizeConfig(state.config);
+      await loadOperationalData();
+      state.session = {role: 'admin', name: 'Prueba', email: '', local: true};
+      state.loading = false; render();
       return;
     }
-
-    // 2. Si no había nada ahí (instalación vieja, o Firebase aún vacío), revisa el almacenamiento local
-    if(!state.config){
-      try{
-        const configRes = await safeGet('inv-config', true);
-        state.config = configRes ? JSON.parse(configRes.value) : null;
-      }catch(e){ state.config = null; }
-    }
-
-    let needsSave = false;
-    const legacyNoBranding = !!(state.config && state.config.branding === undefined && !state.config.brandingInit);
-    if(state.config && !state.config.firebaseUrl && DEFAULT_FIREBASE_URL){
-      state.config.firebaseUrl = DEFAULT_FIREBASE_URL;
-      needsSave = true;
-    }
-
-    // 3. Datos: en vivo desde Firebase (se queda escuchando cambios), o locales si no hay Firebase
-    if(state.config && state.config.firebaseUrl){
-      await startSync();
-      if(!sync.gotInitial){
-        // No llegó la lectura inicial: no se muestra un inventario vacío ni se escribe nada
-        stopSync();
-        state.firebaseUnreachable = true;
-        state.loading = false;
-        render();
-        return;
-      }
-      if(!sync.tree.config) needsSave = true; // Firebase aún no tenía la configuración: se sube
-    }else{
-      await loadOperationalData();
-    }
-
-    if(state.config){
-      if(legacyNoBranding){
-        // Instalación existente sin branding propio: conserva el logo que ya tenía puesto.
-        state.config.branding = { logo: DEFAULT_LOGO_DATA_URI, accent:null, headerBg:null, bg:null };
-        needsSave = true;
-      }
-      normalizeConfig(state.config, null);
-      if(needsSave) saveConfig();
-    }
+    const brandingOk = await loadPublicBranding();
     applyBranding();
-    state.loading = false;
-    render();
+    if(!brandingOk){ state.firebaseUnreachable = true; state.loading = false; render(); return; }
+    const saved = readSavedSession();
+    if(saved){
+      auth.refreshToken = saved.rt; auth.email = saved.email || null;
+      const ok = await refreshSession();
+      if(ok){ await enterApp(); return; }
+      if(auth.refreshToken){ state.firebaseUnreachable = true; } // sin conexión: se puede reintentar
+      state.loading = false; render();
+      return;
+    }
+    state.loading = false; render();
   }
 
   function findItem(code){
@@ -1008,102 +1241,39 @@
   }
 
   // ---------------- ACTIONS ----------------
-  function doLogin(pin){
-    if(pin === MASTER_PIN){
-      state.session = {role:'admin', name:'Soporte', master:true};
-      state.loginErr='';
-      state.tab = 'resumen';
+  async function doLogin(email, password){
+    email = (email || '').trim();
+    state.loginEmail = email;
+    if(!email || !password){ state.loginErr = 'Escribe tu correo y tu contraseña.'; state.resetNotice = ''; render(); return; }
+    state.loginBusy = true; state.loginErr = ''; state.resetNotice = ''; render();
+    try{
+      const d = await idToolkit('accounts:signInWithPassword', {email: email, password: password, returnSecureToken: true});
+      applyTokens(d);
+      await enterApp();
+    }catch(e){
+      state.loginBusy = false;
+      state.loginErr = authErrorText(e);
       render();
-      return;
     }
-    const admin = state.config.admins.find(a => a.pin === pin);
-    if(admin){
-      state.session = {role:'admin', name: admin.name};
-      state.loginErr='';
-      state.tab = 'resumen';
-    }else{
-      state.loginErr = 'PIN incorrecto. Intenta de nuevo.';
-    }
-    render();
   }
-  function doViewerLogin(){
-    state.session = {role:'viewer', name:'Espectador'};
-    state.tab = 'resumen';
+  async function doForgotPassword(email){
+    email = (email || '').trim();
+    state.loginEmail = email;
+    if(!email){ state.loginErr = 'Escribe tu correo en el campo de arriba y vuelve a presionar "Olvidé mi contraseña".'; state.resetNotice = ''; render(); return; }
+    const notice = 'Si ese correo tiene una cuenta, te enviamos un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.';
+    try{
+      await idToolkit('accounts:sendOobCode', {requestType: 'PASSWORD_RESET', email: email});
+      state.loginErr = ''; state.resetNotice = notice;
+    }catch(e){
+      if(e && e.code === 'EMAIL_NOT_FOUND'){ state.loginErr = ''; state.resetNotice = notice; }
+      else{ state.loginErr = authErrorText(e); state.resetNotice = ''; }
+    }
     render();
   }
   function doLogout(){
-    state.session = null;
-    state.adminsUnlocked = false;
-    state.masterModalOpen = false;
-    state.masterModalErr = '';
-    render();
-  }
-
-  // ---------- Administración de PINs (protegida con la clave maestra) ----------
-  function adminsAreUnlocked(){
-    return !!(state.adminsUnlocked || (state.session && state.session.master));
-  }
-  function openMasterModal(){
-    state.masterModalOpen = true;
-    state.masterModalErr = '';
-    render();
-  }
-  function closeMasterModal(){
-    state.masterModalOpen = false;
-    state.masterModalErr = '';
-    render();
-  }
-  function tryUnlockAdmins(key){
-    if(key === MASTER_PIN){
-      state.adminsUnlocked = true;
-      state.masterModalOpen = false;
-      state.masterModalErr = '';
-    }else{
-      state.masterModalErr = 'Clave incorrecta. Intenta de nuevo.';
-    }
-    render();
-  }
-  function lockAdmins(){
-    state.adminsUnlocked = false;
-    render();
-  }
-  function saveAdminChanges(list){
-    const cleaned = list.map(a => ({ name: (a.name||'').trim(), pin: (a.pin||'').trim() }));
-    if(cleaned.some(a => !a.name)){ alert('Cada administrador necesita un nombre.'); return; }
-    if(cleaned.some(a => a.pin.length < 4)){ alert('Cada PIN debe tener al menos 4 caracteres.'); return; }
-    if(cleaned.some(a => a.pin === MASTER_PIN)){ alert('Ese PIN no está disponible. Elige otro.'); return; }
-    if(new Set(cleaned.map(a => a.pin)).size !== cleaned.length){ alert('Los PINs deben ser diferentes entre sí.'); return; }
-    state.config.admins = cleaned;
-    saveConfig(['admins']);
-    state.adminsUnlocked = false;
-    render();
-    alert('Listo, se actualizaron los administradores.' + (fbBase() ? ' Los demás dispositivos lo reciben al momento.' : ''));
-  }
-  async function doSetup(admins){
-    state.loading = true;
-    render();
-    const probe = await probeRemoteConfig();
-    if(probe === 'denied' || probe === 'error'){
-      // No se puede comprobar si ya existe una configuración: no se crea nada
-      state.config = null;
-      if(probe === 'denied') state.firebaseDenied = true; else state.firebaseUnreachable = true;
-      state.loading = false;
-      render();
-      return;
-    }
-    if(probe === 'exists'){
-      // Mientras tanto otro dispositivo ya creó la configuración real: se usa esa, sin sobreescribirla
-      await loadAll();
-      return;
-    }
-    state.config = {admins: admins, categories: DEFAULT_CATEGORIES.slice(), firebaseUrl: DEFAULT_FIREBASE_URL, brandingInit: true, branding: {logo:null, accent:null, headerBg:null, bg:null}};
-    state.loading = true;
-    render();
-    await saveConfig();
-    // trae (y se queda escuchando) el equipo/historial/calendario que ya existieran en Firebase
-    if(fbBase()) await startSync(); else await loadOperationalData();
-    state.loading = false;
-    render();
+    if(state.session && state.session.local) return;
+    if(sync.queue.length && !confirm('Hay cambios que todavía no se guardan. Si cierras sesión ahora se perderán. ¿Cerrar sesión de todos modos?')) return;
+    endSession('');
   }
 
   function statusLabel(status){
@@ -1877,48 +2047,39 @@
     return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  function renderSetup(){
-    return `
-    <div class="center-screen">
-      <div class="ticket">
-        <div class="brand" style="margin-bottom:14px; justify-content:center;"><div class="logo-chip">${getLogoHtml()}</div></div>
-        <h2>Configura CASE</h2>
-        <div class="sub">Primer uso — define los 3 administradores que podrán mover equipo</div>
-        <form id="setup-form">
-          ${[0,1,2].map(i => `
-            <div class="field">
-              <label>Administrador ${i+1} — nombre</label>
-              <input name="name${i}" required placeholder="Ej. Ana">
-            </div>
-            <div class="field">
-              <label>PIN (4 dígitos)</label>
-              <input name="pin${i}" required maxlength="8" placeholder="Ej. 4821">
-            </div>
-          `).join('<div style="height:6px"></div>')}
-          ${state.setupErr ? `<div class="err-msg">${escapeHtml(state.setupErr)}</div>` : ''}
-          <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Guardar y continuar</button>
-        </form>
-      </div>
-    </div>`;
-  }
-
   function renderLogin(){
     return `
     <div class="center-screen">
       <div class="ticket">
         <div class="brand" style="margin-bottom:14px; justify-content:center;"><div class="logo-chip">${getLogoHtml()}</div></div>
         <h2>Control de Inventario</h2>
-        <div class="sub">Micrófonos · Pantallas LED · Cableado · Cámaras · Bocinas</div>
+        <div class="sub">Inicia sesión con tu correo y contraseña</div>
         <form id="login-form">
-          <div class="field">
-            <label>PIN de administrador</label>
-            <input name="pin" type="password" placeholder="••••" autofocus autocomplete="off">
-          </div>
+          <div class="field"><label>Correo</label><input name="email" type="email" autocomplete="username" autocapitalize="none" value="${escapeHtml(state.loginEmail || '')}"></div>
+          <div class="field"><label>Contraseña</label><input name="password" type="password" autocomplete="current-password"></div>
           ${state.loginErr ? `<div class="err-msg">${escapeHtml(state.loginErr)}</div>` : ''}
-          <button type="submit" class="btn-primary" style="width:100%;">Entrar como administrador</button>
+          ${state.resetNotice ? `<div class="help-note" style="color:var(--bodega); margin-bottom:10px;">${escapeHtml(state.resetNotice)}</div>` : ''}
+          <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;" ${state.loginBusy ? 'disabled' : ''}>${state.loginBusy ? 'Entrando…' : 'Entrar'}</button>
         </form>
-        <div class="divider-or">o</div>
-        <button id="viewer-login" class="btn-secondary" style="width:100%;">Entrar solo para ver (espectador)</button>
+        <div style="margin-top:14px; text-align:center;"><button type="button" id="forgot-btn" class="btn-secondary" style="font-size:12px; padding:6px 12px;">Olvidé mi contraseña</button></div>
+      </div>
+    </div>`;
+  }
+  function renderNoAccess(){
+    return `
+    <div class="center-screen">
+      <div class="ticket">
+        <div class="brand" style="margin-bottom:14px; justify-content:center;"><div class="logo-chip">${getLogoHtml()}</div></div>
+        <h2>Tu cuenta aún no tiene acceso</h2>
+        <div class="sub">Entraste como <strong>${escapeHtml(auth.email || '')}</strong>, pero un administrador todavía no te da de alta en este inventario.</div>
+        ${state.canBootstrap ? `
+          <div class="help-note" style="margin-bottom:12px; color:var(--text);">Todavía no hay ningún administrador. Si eres quien configura este inventario, conviértete en el primero:</div>
+          <div class="field"><label>Tu nombre (así aparecerás en el historial)</label><input id="bootstrap-name" autocomplete="off" placeholder="Ej. Daniel"></div>
+          <button id="bootstrap-btn" class="btn-primary" style="width:100%; margin-bottom:16px;">Convertirme en administrador</button>
+        ` : ''}
+        <div class="help-note" style="margin-bottom:10px;">Pásale este código de usuario a un administrador para que te dé acceso:</div>
+        <div class="mono" style="word-break:break-all; padding:10px; background:var(--panel-alt); border:1px solid var(--border); border-radius:6px; margin-bottom:14px; user-select:all;">${escapeHtml(auth.uid || '')}</div>
+        <button id="noaccess-logout" class="btn-secondary" style="width:100%;">Cerrar sesión</button>
       </div>
     </div>`;
   }
@@ -1938,8 +2099,8 @@
       <div class="brand">${getLogoHtml()}<h1>Control de Inventario</h1></div>
       <div class="session-info">
         ${fbBase() ? `<span id="live-dot" class="live-dot ${sync.streamOpen ? 'on' : 'off'}" title="Conectado en vivo con la base de datos"></span>` : ''}
-        <span class="role-pill ${s.role}">${s.role === 'admin' ? 'Admin · '+escapeHtml(s.name) : 'Espectador'}</span>
-        <button id="logout-btn" class="btn-secondary" style="padding:6px 12px; font-size:12px;">Salir</button>
+        <span class="role-pill ${s.role}">${s.role === 'admin' ? 'Admin · ' : 'Solo ver · '}${escapeHtml(s.name)}</span>
+        ${s.local ? '' : `<button id="logout-btn" class="btn-secondary" style="padding:6px 12px; font-size:12px;">Salir</button>`}
       </div>
     </div>`;
   }
@@ -2430,27 +2591,49 @@
     </table></div>`;
   }
 
-  function renderMasterModal(){
+  function renderUsersSection(){
+    const users = state.users || [];
+    const me = auth.uid;
+    if(state.session && state.session.local){
+      return `
+    <h3 style="margin-bottom:14px;">Usuarios y accesos</h3>
+    <div class="ticket" style="max-width:640px; margin:0 0 24px; padding:20px;">
+      <div class="help-note">Estás en modo de prueba, sin base de datos: aquí no hay usuarios. En la versión conectada a Firebase, cada persona entra con su correo y contraseña.</div>
+    </div>`;
+    }
     return `
-    <div class="modal-overlay" id="master-overlay">
-      <div class="modal-box">
-        <h3 style="font-size:15px; margin-bottom:6px;">Clave maestra</h3>
-        <div class="help-note" style="margin-bottom:12px;">Escribe la clave maestra para poder cambiar los nombres y PINs de los administradores.</div>
-        <form id="master-form">
-          <div class="field"><input id="master-input" type="password" placeholder="Clave maestra" autocomplete="off"></div>
-          ${state.masterModalErr ? `<div class="err-msg" id="master-err">${escapeHtml(state.masterModalErr)}</div>` : ''}
-          <div style="display:flex; gap:10px; margin-top:12px;">
-            <button type="button" id="master-cancel" class="btn-secondary" style="flex:1;">Cancelar</button>
-            <button type="submit" class="btn-primary" style="flex:1;">Desbloquear</button>
+    <h3 style="margin-bottom:14px;">Usuarios y accesos</h3>
+    <div class="ticket" style="max-width:640px; margin:0 0 24px; padding:20px;">
+      ${state.usersLoading && !users.length ? '<div class="help-note">Cargando usuarios…</div>' : ''}
+      ${users.map(u => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+          <div style="min-width:0;">
+            <div style="font-weight:600;">${escapeHtml(u.name || u.email || '')}${u.uid === me ? ' <span style="font-weight:400; color:var(--muted); font-size:12px;">(tú)</span>' : ''}</div>
+            <div style="font-size:12px; color:var(--muted); word-break:break-all;">${escapeHtml(u.email || '')} · ${u.role === 'admin' ? 'Administrador' : 'Solo ver'}</div>
           </div>
-        </form>
-      </div>
+          <div class="row-actions">
+            <button class="btn-secondary" data-user-reset="${escapeHtml(u.email || '')}">Enviar enlace de contraseña</button>
+            ${u.uid === me ? '' : `<button class="btn-secondary" data-user-role="${escapeHtml(u.uid)}">${u.role === 'admin' ? 'Pasar a solo ver' : 'Hacer administrador'}</button><button class="btn-danger" data-user-remove="${escapeHtml(u.uid)}">Quitar acceso</button>`}
+          </div>
+        </div>`).join('')}
+      ${state.userFormOpen ? `
+        <form id="user-form" style="margin-top:16px;">
+          <div class="field"><label>Nombre</label><input id="user-name" autocomplete="off"></div>
+          <div class="field"><label>Correo</label><input id="user-email" type="email" autocomplete="off" autocapitalize="none"></div>
+          <div class="field"><label>Acceso</label><select id="user-role"><option value="viewer">Solo ver (dueño)</option><option value="admin">Administrador</option></select></div>
+          <div class="field"><label>Contraseña temporal (mínimo 6 caracteres)</label><input id="user-password" type="text" autocomplete="off"></div>
+          <div class="field"><label>Código de usuario (solo si esa persona ya tiene cuenta)</label><input id="user-code" class="mono" autocomplete="off"></div>
+          <div style="display:flex; gap:10px;">
+            <button type="button" id="user-cancel" class="btn-secondary" style="flex:1;">Cancelar</button>
+            <button type="submit" id="user-save" class="btn-primary" style="flex:1;">Agregar</button>
+          </div>
+        </form>` : `<div style="margin-top:14px;"><button id="add-user-btn" class="btn-primary">+ Agregar usuario</button></div>`}
+      <div class="help-note">Cada persona entra con su propio correo y contraseña. "Solo ver" es para los dueños; "Administrador" puede mover equipo, editar y manejar usuarios. Quitar el acceso funciona al instante.</div>
     </div>`;
   }
 
   function renderConfig(){
-    const connected = !!(state.config.firebaseUrl);
-    const brand = state.config.branding || {logo:null, accent:null, headerBg:null, bg:null};
+    const brand = state.branding || {logo:null, accent:null, headerBg:null, bg:null};
     return `
     <h3 style="margin-bottom:14px;">Marca y apariencia</h3>
     <div class="ticket" style="max-width:520px; margin:0 0 24px; padding:20px;">
@@ -2481,51 +2664,7 @@
         <button id="reset-brand-colors-btn" class="btn-secondary">Restaurar valores por defecto</button>
       </div>
     </div>
-    <h3 style="margin-bottom:14px;">Conexión con Telegram</h3>
-    <div class="ticket" style="max-width:520px; margin:0 0 24px; padding:20px;">
-      <div style="margin-bottom:12px;">
-        <span class="status-badge ${connected?'bodega':'viaje'}">${connected ? 'Conectado' : 'No conectado'}</span>
-      </div>
-      <div class="field">
-        <label>URL de la base de datos (Firebase)</label>
-        <input id="firebase-url-input" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" value="${escapeHtml(state.config.firebaseUrl||'')}">
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button id="save-firebase-btn" class="btn-primary">Guardar y sincronizar</button>
-        ${connected ? `<button id="disconnect-firebase-btn" class="btn-secondary">Desconectar</button>` : ''}
-      </div>
-      <div class="help-note">Pega aquí la URL que te dio Firebase al crear tu Realtime Database. En cuanto la guardes, tu bot de Telegram podrá leer el inventario. Ten en cuenta que con las reglas de "modo de prueba" cualquiera con esta URL puede ver los datos — no la compartas fuera de tu equipo.</div>
-    </div>
-    <h3 style="margin-bottom:14px;">Administradores</h3>
-    <div class="ticket" style="max-width:520px; margin:0 0 24px; padding:20px;">
-      ${adminsAreUnlocked() ? `
-        <form id="admins-form">
-          ${state.config.admins.map((a,i)=>`
-            <div style="margin-bottom:14px;">
-              <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;">Administrador ${i+1}</div>
-              <div class="date-row">
-                <div class="field" style="margin-bottom:0;"><label>Nombre</label><input id="adm-name-${i}" value="${escapeHtml(a.name)}" autocomplete="off"></div>
-                <div class="field" style="margin-bottom:0;"><label>PIN</label><input id="adm-pin-${i}" value="${escapeHtml(a.pin)}" maxlength="12" autocomplete="off"></div>
-              </div>
-            </div>
-          `).join('')}
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-            <button type="submit" id="admins-save" class="btn-primary">Guardar cambios</button>
-            ${state.session && state.session.master ? '' : `<button type="button" id="admins-lock" class="btn-secondary">Bloquear</button>`}
-          </div>
-          <div class="help-note">Cada PIN debe tener al menos 4 caracteres (letras o números) y ser distinto de los otros.</div>
-        </form>
-      ` : `
-        ${state.config.admins.map(a=>`
-          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
-            <span>${escapeHtml(a.name)}</span><span class="mono" style="color:var(--muted);">••••</span>
-          </div>
-        `).join('')}
-        <div style="margin-top:14px;"><button id="unlock-admins-btn" class="btn-secondary">🔑 Cambiar nombres o PINs</button></div>
-        <div class="help-note">Por seguridad los PINs no se muestran. Para cambiarlos se necesita la clave maestra.</div>
-      `}
-    </div>
-    ${state.masterModalOpen ? renderMasterModal() : ''}
+    ${renderUsersSection()}
     <h3 style="margin:24px 0 14px;">Categorías</h3>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
       ${state.config.categories.map(c=>`<span class="status-badge bodega">${escapeHtml(c)}</span>`).join('')}
@@ -2611,13 +2750,13 @@
         <div class="ticket">
           <h2>Sin conexión con la base de datos</h2>
           <div class="sub">No se pudo leer tu inventario. Tus datos no se perdieron: siguen guardados en Firebase.</div>
-          <div class="help-note" style="margin-bottom:16px;">Revisa tu internet. En el celular prueba cambiar entre Wi-Fi y datos móviles, y desactiva VPN o bloqueadores de anuncios para esta página. Por seguridad, la app no te deja configurar nada nuevo mientras no pueda comprobar lo que ya existe.</div>
+          <div class="help-note" style="margin-bottom:16px;">Revisa tu internet. En el celular prueba cambiar entre Wi-Fi y datos móviles, y desactiva VPN o bloqueadores de anuncios para esta página.</div>
           <button id="retry-firebase-btn" class="btn-primary" style="width:100%;">Reintentar</button>
         </div>
       </div>`;
     }
-    if(!state.config){
-      return renderSetup();
+    if(state.noAccess){
+      return renderNoAccess();
     }
     if(!state.session){
       return renderLogin();
@@ -2651,36 +2790,24 @@
         loadAll();
       });
     }
-    const setupForm = document.getElementById('setup-form');
-    if(setupForm){
-      setupForm.addEventListener('submit', e=>{
-        e.preventDefault();
-        const fd = new FormData(setupForm);
-        const admins = [0,1,2].map(i=>({name: fd.get('name'+i).trim(), pin: fd.get('pin'+i).trim()}));
-        if(admins.some(a=>!a.name || !a.pin)){
-          state.setupErr = 'Completa los 3 nombres y PINs.';
-          render(); return;
-        }
-        const pins = admins.map(a=>a.pin);
-        if(new Set(pins).size !== pins.length){
-          state.setupErr = 'Los 3 PINs deben ser diferentes entre sí.';
-          render(); return;
-        }
-        state.setupErr = '';
-        doSetup(admins);
-      });
-    }
-
     const loginForm = document.getElementById('login-form');
     if(loginForm){
       loginForm.addEventListener('submit', e=>{
         e.preventDefault();
-        const pin = new FormData(loginForm).get('pin').trim();
-        doLogin(pin);
+        doLogin(loginForm.elements['email'].value, loginForm.elements['password'].value);
       });
     }
-    const viewerBtn = document.getElementById('viewer-login');
-    if(viewerBtn) viewerBtn.addEventListener('click', doViewerLogin);
+    const forgotBtn = document.getElementById('forgot-btn');
+    if(forgotBtn){
+      forgotBtn.addEventListener('click', ()=>{
+        const f = document.getElementById('login-form');
+        doForgotPassword(f ? f.elements['email'].value : '');
+      });
+    }
+    const bootstrapBtn = document.getElementById('bootstrap-btn');
+    if(bootstrapBtn) bootstrapBtn.addEventListener('click', bootstrapAdmin);
+    const noAccessLogout = document.getElementById('noaccess-logout');
+    if(noAccessLogout) noAccessLogout.addEventListener('click', ()=> endSession(''));
 
     const logoutBtn = document.getElementById('logout-btn');
     if(logoutBtn) logoutBtn.addEventListener('click', doLogout);
@@ -2690,10 +2817,9 @@
         state.tab = btn.dataset.tab;
         state.altaDraft = null;
         state.lastScanMsg = null;
-        state.adminsUnlocked = false;
-        state.masterModalOpen = false;
-        state.masterModalErr = '';
+        state.userFormOpen = false;
         render();
+        if(state.tab === 'config') refreshUsers();
       });
     });
 
@@ -3018,31 +3144,26 @@
       });
     }
 
-    const unlockAdminsBtn = document.getElementById('unlock-admins-btn');
-    if(unlockAdminsBtn) unlockAdminsBtn.addEventListener('click', openMasterModal);
-    const masterForm = document.getElementById('master-form');
-    if(masterForm){
-      masterForm.addEventListener('submit', e=>{
+    const addUserBtn = document.getElementById('add-user-btn');
+    if(addUserBtn) addUserBtn.addEventListener('click', ()=>{ state.userFormOpen = true; render(); });
+    const userCancel = document.getElementById('user-cancel');
+    if(userCancel) userCancel.addEventListener('click', ()=>{ state.userFormOpen = false; render(); });
+    const userFormEl = document.getElementById('user-form');
+    if(userFormEl){
+      userFormEl.addEventListener('submit', e=>{
         e.preventDefault();
-        tryUnlockAdmins(document.getElementById('master-input').value.trim());
-      });
-      const masterInput = document.getElementById('master-input');
-      if(masterInput) masterInput.focus();
-    }
-    const masterCancel = document.getElementById('master-cancel');
-    if(masterCancel) masterCancel.addEventListener('click', closeMasterModal);
-    const adminsForm = document.getElementById('admins-form');
-    if(adminsForm){
-      adminsForm.addEventListener('submit', e=>{
-        e.preventDefault();
-        saveAdminChanges([0,1,2].map(i => ({
-          name: document.getElementById('adm-name-'+i).value,
-          pin: document.getElementById('adm-pin-'+i).value
-        })));
+        createUser({
+          name: document.getElementById('user-name').value,
+          email: document.getElementById('user-email').value,
+          role: document.getElementById('user-role').value,
+          password: document.getElementById('user-password').value,
+          code: document.getElementById('user-code').value
+        });
       });
     }
-    const adminsLock = document.getElementById('admins-lock');
-    if(adminsLock) adminsLock.addEventListener('click', lockAdmins);
+    app.querySelectorAll('[data-user-reset]').forEach(b => b.addEventListener('click', ()=> sendResetEmail(b.dataset.userReset)));
+    app.querySelectorAll('[data-user-role]').forEach(b => b.addEventListener('click', ()=> changeUserRole(b.dataset.userRole)));
+    app.querySelectorAll('[data-user-remove]').forEach(b => b.addEventListener('click', ()=> removeUserAccess(b.dataset.userRemove)));
 
     const importFileInput = document.getElementById('import-file-input');
     if(importFileInput){
@@ -3058,25 +3179,6 @@
     if(importConfirm) importConfirm.addEventListener('click', confirmImport);
     const clearItemsBtn = document.getElementById('clear-items-btn');
     if(clearItemsBtn) clearItemsBtn.addEventListener('click', clearAllItems);
-
-    const saveFirebaseBtn = document.getElementById('save-firebase-btn');
-    if(saveFirebaseBtn){
-      saveFirebaseBtn.addEventListener('click', async ()=>{
-        const val = document.getElementById('firebase-url-input').value.trim();
-        if(!val){ alert('Pega primero la URL de tu base de datos.'); return; }
-        saveFirebaseBtn.textContent = 'Sincronizando...';
-        saveFirebaseBtn.disabled = true;
-        await connectFirebase(val);
-      });
-    }
-    const disconnectBtn = document.getElementById('disconnect-firebase-btn');
-    if(disconnectBtn){
-      disconnectBtn.addEventListener('click', async ()=>{
-        if(confirm('¿Desconectar? La app volverá a guardar los datos solo localmente y el bot dejará de ver información nueva.')){
-          await disconnectFirebase();
-        }
-      });
-    }
 
     const logoFileInput = document.getElementById('logo-file-input');
     if(logoFileInput){
